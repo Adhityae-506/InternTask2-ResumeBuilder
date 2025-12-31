@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Resume Builder</title>
+    <meta name="description" content="Build your professional resume with our interactive resume builder. Real-time preview, easy to use, and download as PDF.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="icon" href="./assets/personal-profile.png" type="image/png">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+        <span class="progress-text" id="progressText">0% Complete</span>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Left Side: Form -->
+        <div class="form-section">
+            <div class="form-card">
+                <div class="form-header">
+                    <h1>Resume Builder</h1>
+                    <p>Fill in your details to create a professional resume</p>
+                </div>
+
+                <form id="resumeForm">
+                    <!-- Basic Information -->
+                    <div class="form-group">
+                        <h2 class="section-title">
+                            <span class="section-icon">👤</span>
+                            Basic Information
+                        </h2>
+                        
+                        <div class="input-group">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" placeholder="John Doe" autocomplete="name">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" placeholder="john@example.com" autocomplete="email">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" placeholder="+1 (555) 123-4567" autocomplete="tel">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="summary">Profile Summary</label>
+                            <textarea id="summary" rows="4" placeholder="Write a brief summary about yourself, your career goals, and what makes you unique..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Education Section -->
+                    <div class="form-group">
+                        <h2 class="section-title">
+                            <span class="section-icon">🎓</span>
+                            Education
+                        </h2>
+                        
+                        <div id="educationContainer">
+                            <!-- Education entries will be added here dynamically -->
+                        </div>
+
+                        <button type="button" class="btn btn-secondary" id="addEducation">
+                            <span>+</span> Add Education
+                        </button>
+                    </div>
+
+                    <!-- Experience Section -->
+                    <div class="form-group">
+                        <h2 class="section-title">
+                            <span class="section-icon">💼</span>
+                            Experience
+                        </h2>
+                        
+                        <div id="experienceContainer">
+                            <!-- Experience entries will be added here dynamically -->
+                        </div>
+
+                        <button type="button" class="btn btn-secondary" id="addExperience">
+                            <span>+</span> Add Experience
+                        </button>
+                    </div>
+
+                    <!-- Skills Section -->
+                    <div class="form-group">
+                        <h2 class="section-title">
+                            <span class="section-icon">⚡</span>
+                            Skills
+                        </h2>
+                        
+                        <div class="skills-input-container">
+                            <input type="text" id="skillInput" placeholder="Type a skill and press Enter">
+                            <button type="button" class="btn btn-small" id="addSkill">Add</button>
+                        </div>
+
+                        <div class="quick-skills">
+                            <span class="quick-skill-label">Quick add:</span>
+                            <button type="button" class="quick-skill-btn" data-skill="JavaScript">JavaScript</button>
+                            <button type="button" class="quick-skill-btn" data-skill="Python">Python</button>
+                            <button type="button" class="quick-skill-btn" data-skill="React">React</button>
+                            <button type="button" class="quick-skill-btn" data-skill="HTML/CSS">HTML/CSS</button>
+                            <button type="button" class="quick-skill-btn" data-skill="Communication">Communication</button>
+                        </div>
+
+                        <div class="skills-tags" id="skillsTags">
+                            <!-- Skills tags will be added here dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" id="resetForm">
+                            Reset Form
+                        </button>
+                        <button type="button" class="btn btn-primary" id="downloadPdf">
+                            📄 Download PDF
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Right Side: Resume Preview -->
+        <div class="preview-section">
+            <div class="preview-header">
+                <h2>Live Preview</h2>
+                <span class="preview-badge">Updates in real-time</span>
+            </div>
+            
+            <div class="resume-preview" id="resumePreview">
+                <div class="resume-paper">
+                    <!-- Resume Header -->
+                    <header class="resume-header">
+                        <h1 class="resume-name" id="previewName">Your Name</h1>
+                        <div class="resume-contact" id="previewContact">
+                            <span class="contact-placeholder">Add your contact information</span>
+                        </div>
+                    </header>
+
+                    <!-- Profile Summary -->
+                    <section class="resume-section" id="summarySection">
+                        <h2 class="resume-section-title">Profile Summary</h2>
+                        <p class="resume-summary" id="previewSummary">
+                            Your professional summary will appear here...
+                        </p>
+                    </section>
+
+                    <!-- Education -->
+                    <section class="resume-section" id="educationSection">
+                        <h2 class="resume-section-title">Education</h2>
+                        <div id="previewEducation">
+                            <p class="empty-state">Add your education details</p>
+                        </div>
+                    </section>
+
+                    <!-- Experience -->
+                    <section class="resume-section" id="experienceSection">
+                        <h2 class="resume-section-title">Experience</h2>
+                        <div id="previewExperience">
+                            <p class="empty-state">Add your work experience</p>
+                        </div>
+                    </section>
+
+                    <!-- Skills -->
+                    <section class="resume-section" id="skillsSection">
+                        <h2 class="resume-section-title">Skills</h2>
+                        <div class="resume-skills" id="previewSkills">
+                            <p class="empty-state">Add your skills</p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- html2pdf library for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <!-- Main JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
