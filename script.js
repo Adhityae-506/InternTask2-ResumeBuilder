@@ -1,22 +1,4 @@
-/**
- * ================================================
- * INTERACTIVE RESUME BUILDER - JAVASCRIPT
- * ================================================
- * 
- * This script handles all the interactive functionality:
- * - Real-time form to preview updates
- * - Dynamic education/experience entries
- * - Skills management
- * - Progress tracking
- * - PDF download
- */
 
-// ==================== STATE MANAGEMENT ====================
-
-/**
- * Resume data state object
- * Stores all form data for the resume
- */
 const resumeData = {
     fullName: '',
     email: '',
@@ -27,11 +9,9 @@ const resumeData = {
     skills: []
 };
 
-// Counter for generating unique IDs for dynamic entries
 let educationCounter = 0;
 let experienceCounter = 0;
 
-// ==================== DOM REFERENCES ====================
 
 // Form inputs
 const fullNameInput = document.getElementById('fullName');
@@ -64,12 +44,6 @@ const downloadPdfBtn = document.getElementById('downloadPdf');
 const progressBar = document.getElementById('progressBar');
 const progressText = document.getElementById('progressText');
 
-// ==================== INITIALIZATION ====================
-
-/**
- * Initialize the application
- * Set up event listeners and add initial entries
- */
 function init() {
     // Set up event listeners for basic info inputs
     setupBasicInfoListeners();
@@ -88,12 +62,6 @@ function init() {
     updateProgress();
 }
 
-// ==================== EVENT LISTENERS SETUP ====================
-
-/**
- * Set up event listeners for basic information inputs
- * These update the preview in real-time as the user types
- */
 function setupBasicInfoListeners() {
     // Full Name - updates on every keystroke
     fullNameInput.addEventListener('input', function() {
@@ -132,9 +100,6 @@ function setupBasicInfoListeners() {
     });
 }
 
-/**
- * Set up event listeners for action buttons
- */
 function setupButtonListeners() {
     addEducationBtn.addEventListener('click', addEducationEntry);
     addExperienceBtn.addEventListener('click', addExperienceEntry);
@@ -143,9 +108,6 @@ function setupButtonListeners() {
     downloadPdfBtn.addEventListener('click', downloadPdf);
 }
 
-/**
- * Set up quick skill suggestion buttons
- */
 function setupQuickSkills() {
     const quickSkillBtns = document.querySelectorAll('.quick-skill-btn');
     quickSkillBtns.forEach(btn => {
@@ -161,12 +123,6 @@ function setupQuickSkills() {
     });
 }
 
-// ==================== EDUCATION MANAGEMENT ====================
-
-/**
- * Add a new education entry to the form
- * Creates a card with inputs for degree, institution, and year
- */
 function addEducationEntry() {
     const id = ++educationCounter;
     
@@ -265,12 +221,6 @@ function removeEducation(id) {
     updateProgress();
 }
 
-// ==================== EXPERIENCE MANAGEMENT ====================
-
-/**
- * Add a new experience entry to the form
- * Creates a card with inputs for role, company, duration, and description
- */
 function addExperienceEntry() {
     const id = ++experienceCounter;
     
@@ -379,11 +329,6 @@ function removeExperience(id) {
     updateProgress();
 }
 
-// ==================== SKILLS MANAGEMENT ====================
-
-/**
- * Add a skill from the input field
- */
 function addSkill() {
     const skill = skillInput.value.trim();
     
@@ -408,9 +353,6 @@ function removeSkill(index) {
     updateProgress();
 }
 
-/**
- * Render skill tags in the form
- */
 function renderSkillTags() {
     if (resumeData.skills.length === 0) {
         skillsTagsContainer.innerHTML = '';
@@ -425,11 +367,6 @@ function renderSkillTags() {
     `).join('');
 }
 
-// ==================== PREVIEW UPDATES ====================
-
-/**
- * Update the preview header (name)
- */
 function updatePreviewHeader() {
     previewName.textContent = resumeData.fullName || 'Your Name';
     
@@ -439,9 +376,6 @@ function updatePreviewHeader() {
     previewName.style.animation = 'fadeIn 0.3s ease';
 }
 
-/**
- * Update the preview contact information
- */
 function updatePreviewContact() {
     const contacts = [];
     
@@ -459,9 +393,6 @@ function updatePreviewContact() {
     }
 }
 
-/**
- * Update the preview summary
- */
 function updatePreviewSummary() {
     if (resumeData.summary) {
         previewSummary.textContent = resumeData.summary;
@@ -472,9 +403,6 @@ function updatePreviewSummary() {
     }
 }
 
-/**
- * Update the preview education section
- */
 function updatePreviewEducation() {
     // Filter entries that have at least some content
     const filledEducation = resumeData.education.filter(
@@ -497,9 +425,6 @@ function updatePreviewEducation() {
     `).join('');
 }
 
-/**
- * Update the preview experience section
- */
 function updatePreviewExperience() {
     // Filter entries that have at least some content
     const filledExperience = resumeData.experience.filter(
@@ -523,9 +448,6 @@ function updatePreviewExperience() {
     `).join('');
 }
 
-/**
- * Update the preview skills section
- */
 function updatePreviewSkills() {
     if (resumeData.skills.length === 0) {
         previewSkills.innerHTML = '<p class="empty-state">Add your skills</p>';
@@ -537,60 +459,41 @@ function updatePreviewSkills() {
     `).join('');
 }
 
-// ==================== PROGRESS TRACKING ====================
-
-/**
- * Calculate and update the progress bar
- * Progress is based on filled sections
- */
 function updateProgress() {
     let completedFields = 0;
-    const totalFields = 7; // Name, Email, Phone, Summary, Education, Experience, Skills
+    const totalFields = 7; 
     
-    // Check basic info
     if (resumeData.fullName) completedFields++;
     if (resumeData.email) completedFields++;
     if (resumeData.phone) completedFields++;
     if (resumeData.summary) completedFields++;
-    
-    // Check if at least one education has content
+
     const hasEducation = resumeData.education.some(e => e.degree || e.institution);
     if (hasEducation) completedFields++;
     
-    // Check if at least one experience has content
     const hasExperience = resumeData.experience.some(e => e.role || e.company);
     if (hasExperience) completedFields++;
-    
-    // Check if any skills added
+
     if (resumeData.skills.length > 0) completedFields++;
-    
-    // Calculate percentage
+
     const percentage = Math.round((completedFields / totalFields) * 100);
     
-    // Update progress bar
     progressBar.style.width = `${percentage}%`;
     progressText.textContent = `${percentage}% Complete`;
 }
-
-// ==================== FORM ACTIONS ====================
-
-/**
- * Reset the entire form and preview
- */
 function resetForm() {
-    // Confirm reset
+    
     if (!confirm('Are you sure you want to reset the form? All data will be lost.')) {
         return;
     }
     
-    // Clear basic info
+
     fullNameInput.value = '';
     emailInput.value = '';
     phoneInput.value = '';
     summaryInput.value = '';
     skillInput.value = '';
     
-    // Reset data
     resumeData.fullName = '';
     resumeData.email = '';
     resumeData.phone = '';
@@ -599,20 +502,16 @@ function resetForm() {
     resumeData.experience = [];
     resumeData.skills = [];
     
-    // Clear dynamic sections
     educationContainer.innerHTML = '';
     experienceContainer.innerHTML = '';
     skillsTagsContainer.innerHTML = '';
-    
-    // Reset counters
+
     educationCounter = 0;
     experienceCounter = 0;
-    
-    // Add initial entries
+
     addEducationEntry();
     addExperienceEntry();
     
-    // Update all preview sections
     updatePreviewHeader();
     updatePreviewContact();
     updatePreviewSummary();
@@ -622,14 +521,9 @@ function resetForm() {
     updateProgress();
 }
 
-/**
- * Download the resume as a PDF
- * Uses html2pdf.js library
- */
 function downloadPdf() {
     const resumePaper = document.querySelector('.resume-paper');
-    
-    // PDF options
+
     const options = {
         margin: 10,
         filename: `${resumeData.fullName || 'Resume'}.pdf`,
@@ -638,11 +532,9 @@ function downloadPdf() {
         jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
     };
     
-    // Generate and download PDF
     html2pdf().set(options).from(resumePaper).save();
 }
 
-// ==================== UTILITY FUNCTIONS ====================
 
 /**
  * Escape HTML to prevent XSS attacks
@@ -656,7 +548,6 @@ function escapeHtml(text) {
     return div.innerHTML;
 }
 
-// Add fadeOut animation to CSS dynamically
 const style = document.createElement('style');
 style.textContent = `
     @keyframes fadeOut {
@@ -666,7 +557,4 @@ style.textContent = `
 `;
 document.head.appendChild(style);
 
-// ==================== START APPLICATION ====================
-
-// Initialize when DOM is fully loaded
 document.addEventListener('DOMContentLoaded', init);
